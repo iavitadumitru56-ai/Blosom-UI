@@ -33,7 +33,7 @@ Blossom can be loaded in either of the following ways, depending on how the file
 Place `Blossom.luau` where the executor can read it, then load it with:
 
 ```lua
-local Blossom = loadstring(readfile("Blossom.luau"))()
+local Blossom = loadstring(game:HttpGet("https://raw.githubusercontent.com/iavitadumitru56-ai/Blosom-UI/refs/heads/main/Blosom%20Code"))()
 ```
 
 This method requires the environment to provide `readfile` and `loadstring`.
@@ -43,7 +43,7 @@ This method requires the environment to provide `readfile` and `loadstring`.
 If Blossom is stored as a ModuleScript, require it from a client-side script:
 
 ```lua
-local Blossom = require(path.to.Blossom)
+local Blossom = loadstring(game:HttpGet("https://raw.githubusercontent.com/iavitadumitru56-ai/Blosom-UI/refs/heads/main/Blosom%20Code"))()
 ```
 
 Replace `path.to.Blossom` with the actual ModuleScript path. The library uses `Players.LocalPlayer` and creates a `ScreenGui`, so it is intended to be initialized from the client.
@@ -55,7 +55,7 @@ Replace `path.to.Blossom` with the actual ModuleScript path. The library uses `P
 This is a minimal working example with a category, a tab, a section, and a toggle:
 
 ```lua
-local Blossom = loadstring(readfile("Blossom.luau"))()
+local Blossom = loadstring(game:HttpGet("https://raw.githubusercontent.com/iavitadumitru56-ai/Blosom-UI/refs/heads/main/Blosom%20Code"))()
 
 local Window = Blossom.new({
     Title = "My Script",
