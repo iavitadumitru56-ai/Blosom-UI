@@ -8,7 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 
-local INTER = "rbxassetid://128164853736529"
+local INTER = "rbxassetid://12187365364"
 local Vec2, Dim2 = Vector2.new, UDim2.new
 local Offset = UDim2.fromOffset
 local RGB = Color3.fromRGB
@@ -29,9 +29,9 @@ local Metrics = {
 
 local Themes = {
 	Blossom = {
-		Background = RGB(42, 44, 52), Tab = RGB(48, 50, 58), Outline = RGB(65, 68, 80), Inline = RGB(56, 58, 68),
-		Text = RGB(232, 234, 245), InactiveText = RGB(126, 130, 148), Accent = RGB(113, 159, 226), Element = RGB(54, 57, 68),
-		Gradient = RGB(172, 187, 209), Shadow = RGB(0, 0, 0), HoveredElement = RGB(72, 77, 90),
+Background = RGB(18, 16, 18), Tab = RGB(24, 20, 22), Outline = RGB(65, 32, 38), Inline = RGB(28, 22, 25),
+		Text = RGB(245, 235, 238), InactiveText = RGB(140, 115, 120), Accent = RGB(235, 45, 60), Element = RGB(36, 28, 32),
+		Gradient = RGB(175, 155, 160), Shadow = RGB(0, 0, 0), HoveredElement = RGB(58, 40, 46),
 	},
 	Afterglow = {
 		Background = RGB(34, 28, 25), Tab = RGB(30, 23, 20), Outline = RGB(60, 46, 38), Inline = RGB(42, 33, 29),
@@ -2646,7 +2646,7 @@ end
 function Window:_buildWatermark(options)
 	local player = Players.LocalPlayer
 	local frame = new("Frame", { Bg = "Background", Size = Offset(298, 28), Radius = Metrics.FloatRadius, Border = "Outline", Active = true }, self.Screen)
-	makeIcon(frame, "logo", 16, "Accent", "Background", { Position = Offset(8, 6) })
+	makeIcon(frame, "rbxassetid://128164853736529", 16, "Accent", "Background", { Position = Offset(8, 6) })
 	local function text(value, size, weight)
 		return label(frame, { Text = value, TextSize = size, Weight = weight, RowH = 28, W = 10 })
 	end
@@ -2654,6 +2654,13 @@ function Window:_buildWatermark(options)
 		return new("Frame", { Bg = "Outline", Position = Offset(0, 7), Size = Offset(1, 14) }, frame)
 	end
 	local first, firstSep = text(options.Script or "blossom.lua", 12, Enum.FontWeight.Medium), sep()
+	local wmGrad = Instance.new("UIGradient", first)
+	wmGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),   
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(0.501, Color3.fromRGB(235, 45, 60)), 
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(235, 45, 60)),
+	})
 	local second, secondSep = text(options.Build or "release", 12, Enum.FontWeight.SemiBold), sep()
 	local userIcon = makeIcon(frame, "user", 13, "Text", "Background")
 	local third = text(("%s (@%s)"):format(player.DisplayName, player.Name), 11, Enum.FontWeight.SemiBold)
@@ -2766,13 +2773,36 @@ function Blossom.new(options)
 	addShadow(root, "Large")
 	win.Root = root
 	win.Fader = newFader(holder)
-	-- A Modal button frees the cursor from first-person camera lock while the menu is open.
 	win.ModalButton = new("TextButton", { Modal = true, Size = Offset(1, 1) }, holder)
 
 	local sidebar = new("Frame", { Size = Dim2(0, Metrics.SidebarW, 1, 0) }, root)
 	win.Sidebar = sidebar
-	makeIcon(sidebar, "logo", 20, "Accent", "Background", { Position = Offset(Metrics.Pad * 2, 15) })
-	label(sidebar, { Text = win.Title, TextSize = 16, Weight = Enum.FontWeight.Bold, X = 51, Y = 11, RowH = 28, W = 85 })
+	makeIcon(sidebar, "rbxassetid://128164853736529", 20, "Accent", "Background", { Position = Offset(Metrics.Pad * 2, 15) })
+	local titleLabel = label(sidebar, {
+		Text = win.Title,
+		TextSize = 16,
+		Weight = Enum.FontWeight.Bold,
+		X = 51,
+		Y = 11,
+		RowH = 28,
+		Fg = function() return Color3.new(1, 1, 1) end 
+	})
+
+	local function updateTitleWidth()
+		titleLabel.Size = Offset(math.ceil(titleLabel.TextBounds.X), 28)
+	end
+	titleLabel:GetPropertyChangedSignal("TextBounds"):Connect(updateTitleWidth)
+	updateTitleWidth()
+
+	local titleGradient = Instance.new("UIGradient")
+	titleGradient.Rotation = 0 
+	titleGradient.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),     
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),   
+		ColorSequenceKeypoint.new(0.501, Color3.fromRGB(235, 45, 60)),   
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(235, 45, 60)),       
+	})
+	titleGradient.Parent = titleLabel
 	win.Indicator = new("Frame", { Bg = "Inline", Size = Offset(Metrics.TabW - 2, Metrics.TabH - 2), Radius = Metrics.PillRadius, Border = "Outline", Visible = false }, sidebar)
 	local searchButton = new("TextButton", {
 		Position = Dim2(0, Metrics.Pad + 1, 1, -(Metrics.Pad + Metrics.SearchH) + 1), Size = Offset(Metrics.TabW - 2, Metrics.SearchH - 2), Radius = Metrics.PillRadius, Border = "Outline", BackgroundTransparency = 0,
@@ -2926,5 +2956,4 @@ function Blossom.new(options)
 
 	return win
 end
-
 return Blossom
